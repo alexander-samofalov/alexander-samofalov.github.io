@@ -14,9 +14,23 @@ const { title, description } = Astro.props;
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <script is:inline>
+      // Scale the 1440×1024 desktop composition up to fill large screens (2K, 4K).
+      (function () {
+        var root = document.documentElement;
+        function fit() {
+          var s = Math.max(1, Math.min(innerWidth / 1440, innerHeight / 1024));
+          root.style.setProperty('--scale', String(Math.round(s * 1000) / 1000));
+        }
+        fit();
+        addEventListener('resize', fit);
+      })();
+    </script>
   </head>
   <body>
-    <Header />
-    <slot />
+    <div class="frame">
+      <Header />
+      <slot />
+    </div>
   </body>
 </html>

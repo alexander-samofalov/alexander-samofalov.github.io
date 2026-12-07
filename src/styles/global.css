@@ -40,3 +40,8 @@ a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;
 }
+
+/* Large screens: keep the 1440 composition and scale it up uniformly (see BaseLayout). */
+@media (min-width: 1440px) {
+  .frame { width: 1440px; margin: 0 auto; zoom: var(--scale, 1); }
+}
