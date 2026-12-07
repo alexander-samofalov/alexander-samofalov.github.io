@@ -1,0 +1,30 @@
+---
+const links = [
+  { label: 'Work', href: '#' },
+  { label: 'About', href: '#' },
+  { label: 'Contacts', href: '#' },
+];
+---
+<header class="header">
+  <a class="name label" href="/">Alex Samofalov</a>
+  <nav aria-label="Main">
+    <ul class="nav">
+      {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+    </ul>
+  </nav>
+</header>
+<style>
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+    min-height: 80px;
+    padding: 8px var(--page-pad);
+  }
+  .nav { display: flex; gap: 24px; }
+  .nav a:hover { color: var(--color-accent); }
+  @media (min-width: 768px) { .nav { gap: 40px; } }
+  @media (min-width: 1200px) { nav { padding-right: 32px; } }
+</style>

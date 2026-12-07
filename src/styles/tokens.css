@@ -1,0 +1,40 @@
+/* Design tokens — mirrored 1:1 from the Figma variables. */
+:root {
+  /* Colors */
+  --color-bg: #f3f1ef;      /* Grey 1 */
+  --color-surface: #eeecea; /* Grey 2 */
+  --color-line: #dad8d6;    /* Grey 3 */
+  --color-muted: #959492;   /* Grey 4 */
+  --color-text: #2c2c2c;    /* Grey 5 */
+  --color-accent: #df0a0a;  /* Accent */
+
+  /* Typography */
+  --font-sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-hand: 'Kalam', cursive;
+
+  /* Title: Geist Medium 60 / 1, -2% */
+  --title-size: clamp(2.5rem, 1.5rem + 2.78vw, 3.75rem);
+  --title-tracking: -0.02em;
+  /* Text: Geist Regular 16 / 1.5 */
+  --text-size: 1rem;
+  --text-leading: 1.5;
+  /* Button: Geist SemiBold 16 / 1, caps, +4% */
+  --button-tracking: 0.04em;
+  /* Subtitle: Geist Regular 12 / 16px, +2% */
+  --subtitle-size: 0.75rem;
+  --subtitle-leading: 1rem;
+  --subtitle-tracking: 0.02em;
+
+  /* Layout */
+  --page-pad: 20px;
+  --col-gap: 24px;
+  --photo-width: 512px;
+}
+
+@media (min-width: 768px) {
+  :root { --page-pad: 40px; --col-gap: 40px; }
+}
+
+@media (min-width: 1200px) {
+  :root { --page-pad: 64px; --col-gap: 63px; }
+}

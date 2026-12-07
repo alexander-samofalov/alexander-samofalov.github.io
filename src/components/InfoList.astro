@@ -1,0 +1,24 @@
+---
+interface Props { title: string; items: { name: string; tags: string[] }[]; area: string }
+const { title, items, area } = Astro.props;
+---
+<section class="info" style={`grid-area: ${area}`} aria-labelledby={`${area}-title`}>
+  <h2 class="label" id={`${area}-title`}>{title}</h2>
+  <ul class="items">
+    {items.map((item) => (
+      <li>
+        <p>{item.name}</p>
+        <p class="subtitle tags">
+          {item.tags.map((t, i) => <>{i > 0 && <span class="dot" aria-hidden="true">•</span>}{t}</>)}
+        </p>
+      </li>
+    ))}
+  </ul>
+</section>
+<style>
+  .info { display: flex; flex-direction: column; gap: 32px; }
+  h2 { display: flex; align-items: center; min-height: 24px; }
+  .items { display: flex; flex-direction: column; gap: 8px; }
+  .items li { display: flex; flex-direction: column; gap: 4px; }
+  .dot { margin: 0 0.5em; }
+</style>
